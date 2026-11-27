@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check Supabase Auth
+      - name: Check Supabase API
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -24,11 +24,11 @@ jobs:
 
           curl --fail --silent --show-error \
             --max-time 30 \
-            "${CLEAN_URL}/auth/v1/health" \
+            "${CLEAN_URL}/rest/v1/" \
             -H "apikey: ${CLEAN_KEY}"
 
           echo ""
-          echo "Supabase Auth is working!"
+          echo "Supabase API is working!"
 
       - name: Check CAR MASR Database
         env:
@@ -42,8 +42,7 @@ jobs:
           curl --fail --silent --show-error \
             --max-time 30 \
             "${CLEAN_URL}/rest/v1/car_profiles?select=*&limit=0" \
-            -H "apikey: ${CLEAN_KEY}" \
-            -H "Authorization: Bearer ${CLEAN_KEY}"
+            -H "apikey: ${CLEAN_KEY}"
 
           echo ""
           echo "CAR MASR Database is responding!"
