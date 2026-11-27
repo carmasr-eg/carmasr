@@ -1,4 +1,3 @@
-
 name: CAR MASR Supabase Check
 
 on:
@@ -20,11 +19,13 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           set -euo pipefail
+          CLEAN_URL="$(printf '%s' "${SUPABASE_URL}" | tr -d '[:space:]')"
+          CLEAN_KEY="$(printf '%s' "${SUPABASE_ANON_KEY}" | tr -d '[:space:]')"
 
           curl --fail --silent --show-error \
             --max-time 30 \
-            "${SUPABASE_URL}/auth/v1/health" \
-            -H "apikey: ${SUPABASE_ANON_KEY}"
+            "${CLEAN_URL}/auth/v1/health" \
+            -H "apikey: ${CLEAN_KEY}"
 
           echo ""
           echo "Supabase Auth is working!"
@@ -35,12 +36,14 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           set -euo pipefail
+          CLEAN_URL="$(printf '%s' "${SUPABASE_URL}" | tr -d '[:space:]')"
+          CLEAN_KEY="$(printf '%s' "${SUPABASE_ANON_KEY}" | tr -d '[:space:]')"
 
           curl --fail --silent --show-error \
             --max-time 30 \
-            "${SUPABASE_URL}/rest/v1/car_profiles?select=*&limit=0" \
-            -H "apikey: ${SUPABASE_ANON_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}"
+            "${CLEAN_URL}/rest/v1/car_profiles?select=*&limit=0" \
+            -H "apikey: ${CLEAN_KEY}" \
+            -H "Authorization: Bearer ${CLEAN_KEY}"
 
           echo ""
           echo "CAR MASR Database is responding!"
